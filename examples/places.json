@@ -1,0 +1,48 @@
+{
+  "focus": "P1",
+  "places": {
+    "Brindlewake Quay": {
+      "lat": 55.4,
+      "lon": 23.7,
+      "region": "Brindlewake ward",
+      "precision": "locality",
+      "note": "The three fictional birth entries share one invented town marker. The houses have no separate coordinates."
+    },
+    "Windloom Slip": {
+      "lat": 55.8,
+      "lon": 21.4,
+      "region": "Westwind Reach",
+      "precision": "locality",
+      "note": "This invented western marker stands for the settlement. The account gives no bunk number."
+    },
+    "Bellwisp Parish": {
+      "lat": 55.9,
+      "lon": 25.3,
+      "region": "Northmere district",
+      "precision": "parish",
+      "note": "This fictional point shows one of two possible parishes. The diary leaves the district open.",
+      "candidate": true
+    },
+    "Rushlark Ferry": {
+      "lat": 55.42,
+      "lon": 23.73,
+      "region": "Brindlewake ward",
+      "precision": "site",
+      "note": "The ferry is drawn near the invented quay to show how two nearby places appear together."
+    },
+    "Thimbleglass Mill": {
+      "lat": 54.5,
+      "lon": 25.1,
+      "region": "Southloom vale",
+      "precision": "site",
+      "note": "The mill stands at an invented point in the south for the demonstration."
+    },
+    "Cloudkeel Landing": {
+      "lat": 42.2,
+      "lon": -71.1,
+      "region": "Farshore coast",
+      "precision": "region",
+      "note": "The invented overseas marker illustrates distance. The letter gives no route or precise dock."
+    }
+  }
+}

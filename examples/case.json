@@ -1,0 +1,906 @@
+{
+  "version": 1,
+  "people": {
+    "P1": {
+      "label": "Ada Reedmere",
+      "living": "deceased",
+      "aliases": []
+    },
+    "P2": {
+      "label": "Edda Loom",
+      "living": "deceased",
+      "aliases": [
+        "Edda Reedmere"
+      ]
+    },
+    "P3": {
+      "label": "Nils Reedmere",
+      "living": "deceased",
+      "aliases": []
+    },
+    "P4": {
+      "label": "Iva Ashbell",
+      "living": "deceased",
+      "aliases": []
+    },
+    "P5": {
+      "label": "Oren Reedmere",
+      "living": "deceased",
+      "aliases": []
+    },
+    "P6": {
+      "label": "Marten Loom",
+      "living": "deceased",
+      "aliases": []
+    },
+    "P7": {
+      "label": "Matias Loom",
+      "living": "deceased",
+      "aliases": []
+    }
+  },
+  "questions": {
+    "Q1": {
+      "person": "P2",
+      "ask": "Was Edda’s birth father Marten Loom, Matias Loom or someone else?",
+      "hypotheses": [
+        "Marten was her father, as Edda reported when she married.",
+        "Matias was her father, as his apprenticeship bond suggests.",
+        "M. Loom was a third man. Neither later account establishes birth parentage."
+      ],
+      "next": "Check the Brindlewake civil birth returns for 3–10 May 1867, Quay ward, house 7. Compare the father’s full name and signature with the 1881 bond.",
+      "priority": 1,
+      "status": "open"
+    },
+    "Q2": {
+      "person": "P1",
+      "ask": "Who were Ada Reedmere’s recorded birth parents at house 12?",
+      "hypotheses": [
+        "Edda and Nils were the parents.",
+        "A second Reedmere couple lived at the quay."
+      ],
+      "next": "Reopen if another Ada appears in the same household.",
+      "priority": 2,
+      "status": "closed"
+    },
+    "Q3": {
+      "person": "P2",
+      "ask": "Who was the birth mother of Edda Loom, the bride of 1890?",
+      "hypotheses": [
+        "Iva Ashbell bore Edda.",
+        "The 1867 entry concerns another Edda."
+      ],
+      "next": "Compare the mother’s details when checking the civil return.",
+      "priority": 2,
+      "status": "closed"
+    },
+    "Q4": {
+      "person": "P3",
+      "ask": "Who was the recorded birth father of Nils Reedmere, the groom of 1890?",
+      "hypotheses": [
+        "Oren Reedmere was the father.",
+        "The groom was a namesake from another household."
+      ],
+      "next": "Reopen if another birth matches the groom’s date and house.",
+      "priority": 3,
+      "status": "closed"
+    }
+  },
+  "sources": {
+    "S1": {
+      "citation": "Brindlewake Archives (fictional), Quay ward, civil births, 1892",
+      "locator": "B92, fol. 18r, entry 54",
+      "accessed": "2026-03-01",
+      "kind": "original",
+      "origin": "R1",
+      "reading": "Born 14 June 1892. Brindlewake Quay 12. Ada Reedmere. Birth mother Edda Loom. Birth father Nils Reedmere, sailmaker. Declared by both parents."
+    },
+    "S2": {
+      "citation": "Brindlewake Archives (fictional), Ashbell papers, letter from Edda to Iva",
+      "locator": "A4, letter 8, 15 June 1892, lines 1–3",
+      "accessed": "2026-03-01",
+      "kind": "original",
+      "origin": "R2",
+      "reading": "We have named our daughter Ada Reedmere. I gave birth yesterday at home, Quay 12. Nils Reedmere stitched her first cap. Your Edda Reedmere."
+    },
+    "S3": {
+      "citation": "Brindlewake Archives (fictional), Quay chapel, marriage declarations, 1890",
+      "locator": "M90, fol. 9v, entry 17",
+      "accessed": "2026-03-02",
+      "kind": "original",
+      "origin": "R3",
+      "reading": "Edda Loom, born 3 May 1867 at Quay 7, mother Iva Ashbell, father Marten Loom. Nils Reedmere, sailmaker, born 2 April 1865 at Quay 12, father Oren Reedmere. Signed by bride and groom."
+    },
+    "S4": {
+      "citation": "Brindlewake Archives (fictional), Quay chapel, baptism register, 1867",
+      "locator": "T67, fol. 11r, entry 31, columns 2–6",
+      "accessed": "2026-03-04",
+      "kind": "original",
+      "origin": "R4",
+      "reading": "Edda Loom. Born 3 May 1867, Brindlewake Quay 7. Birth mother Iva Ashbell. Father M. Loom. Witness Marten Loom."
+    },
+    "S5": {
+      "citation": "Brindlewake Archives (fictional), Quay chapel, typed baptism index, 1932",
+      "locator": "I32, card Loom 14, citing T67 entry 31",
+      "accessed": "2026-03-03",
+      "kind": "derivative",
+      "origin": "R4",
+      "reading": "Loom, Edda. T67/31. Father Marten Loom. Mother Iva Ashbell."
+    },
+    "S6": {
+      "citation": "Brindlewake Archives (fictional), Sailmakers’ guild, apprentice bonds, 1881",
+      "locator": "G81, bundle 3, bond 16, lines 1–2",
+      "accessed": "2026-03-05",
+      "kind": "original",
+      "origin": "R6",
+      "reading": "I, Matias Loom, bind my daughter Edda Loom, aged fourteen, of Quay 7. Signed Matias Loom."
+    },
+    "S7": {
+      "citation": "Brindlewake Archives (fictional), Quay ward, civil births, 1865",
+      "locator": "B65, fol. 6v, entry 19",
+      "accessed": "2026-03-02",
+      "kind": "original",
+      "origin": "R7",
+      "reading": "Nils Reedmere. Born 2 April 1865 at Brindlewake Quay 12. Birth father Oren Reedmere, present and signing."
+    },
+    "S8": {
+      "citation": "Brindlewake Archives (fictional), boatyard accounts, winter lodgings, 1863",
+      "locator": "W63, fol. 8v, line 6",
+      "accessed": "2026-03-09",
+      "kind": "original",
+      "origin": "R8",
+      "reading": "October 1863. Oren Reedmere of Brindlewake took a bunk at Windloom Slip for the winter."
+    },
+    "S9": {
+      "citation": "Brindlewake Archives (fictional), Ashbell papers, pocket diary, 1866",
+      "locator": "A7, p. 23, lines 2–3",
+      "accessed": "2026-03-09",
+      "kind": "original",
+      "origin": "R9",
+      "reading": "11 June 1866. I reached Bellwisp Parish before the fair and sold my last blue shawl. Iva Ashbell."
+    },
+    "S10": {
+      "citation": "Brindlewake Archives (fictional), ferry tolls, spring crossings, 1887",
+      "locator": "F87, book 2, ticket 41",
+      "accessed": "2026-03-09",
+      "kind": "original",
+      "origin": "R10",
+      "reading": "22 April 1887. Nils Reedmere, sailmaker, crossed at Rushlark Ferry with one roll of cloth."
+    },
+    "S11": {
+      "citation": "Brindlewake Archives (fictional), weavers’ lodging book, February 1889",
+      "locator": "M89, p. 14, room 3",
+      "accessed": "2026-03-09",
+      "kind": "original",
+      "origin": "R11",
+      "reading": "February 1889. Edda Loom, aged twenty-one, from Quay 7, lodged at Thimbleglass Mill."
+    },
+    "S12": {
+      "citation": "Brindlewake Archives (fictional), Reedmere papers, letter to Edda and Nils, 1912",
+      "locator": "R12, letter 4, p. 1, lines 1–2",
+      "accessed": "2026-03-09",
+      "kind": "original",
+      "origin": "R12",
+      "reading": "4 September 1912. I landed at Cloudkeel Landing this morning. The little cap you stitched came with me. Ada Reedmere."
+    }
+  },
+  "searches": {
+    "L1": {
+      "question": "Q2",
+      "date": "2026-03-01",
+      "where": "Brindlewake Archives, Quay ward",
+      "scope": "1891–93 birth index and B92, June 1892, entries 49–60",
+      "query": "Ada Reedmere, Quay 12",
+      "outcome": "found",
+      "note": "One matching birth. Compare the household correspondence.",
+      "sources": [
+        "S1"
+      ]
+    },
+    "L2": {
+      "question": "Q2",
+      "date": "2026-03-01",
+      "where": "Brindlewake Archives, Ashbell papers",
+      "scope": "A4, letters 6–10, June 1892",
+      "query": "Read for the birth and house number.",
+      "outcome": "found",
+      "note": "Edda signed with her married name. Check the marriage declarations.",
+      "sources": [
+        "S2"
+      ]
+    },
+    "L3": {
+      "question": "Q3",
+      "date": "2026-03-02",
+      "where": "Brindlewake Archives, Quay chapel",
+      "scope": "M90, declarations 1–38, 1890",
+      "query": "Loom and Reedmere",
+      "outcome": "found",
+      "note": "The couple supplied both birth dates. Follow the bride to Quay 7.",
+      "sources": [
+        "S3"
+      ]
+    },
+    "L4": {
+      "question": "Q4",
+      "date": "2026-03-02",
+      "where": "Brindlewake Archives, Quay ward",
+      "scope": "B65, April 1865, entries 18–24",
+      "query": "Reedmere, house 12, 2 April",
+      "outcome": "found",
+      "note": "Oren signed. The date and house match the groom in S3.",
+      "sources": [
+        "S7"
+      ]
+    },
+    "L5": {
+      "question": "Q1",
+      "date": "2026-03-03",
+      "where": "Brindlewake Archives, Quay chapel",
+      "scope": "I32, Loom cards 1–22, 1865–69",
+      "query": "Edda Loom",
+      "outcome": "found",
+      "note": "The card agrees with the bride. Inspect the father and witness columns.",
+      "sources": [
+        "S5"
+      ]
+    },
+    "L6": {
+      "question": "Q3",
+      "date": "2026-03-04",
+      "where": "Brindlewake Archives, Quay chapel",
+      "scope": "T67, May 1867, entries 26–38",
+      "query": "Read each row and its headings for Edda, house 7.",
+      "outcome": "found",
+      "note": "Iva appears in the birth mother column. Only the witness has the full name Marten.",
+      "sources": [
+        "S4"
+      ]
+    },
+    "L7": {
+      "question": "Q1",
+      "date": "2026-03-05",
+      "where": "Brindlewake Archives, Sailmakers’ guild",
+      "scope": "G81, bundle 3, bonds 1–24",
+      "query": "Loom, Quay 7",
+      "outcome": "found",
+      "note": "Matias calls Edda his daughter. The bond gives no birth details.",
+      "sources": [
+        "S6"
+      ]
+    },
+    "L8": {
+      "question": "Q1",
+      "date": "2026-03-06",
+      "where": "Brindlewake Archives, Quay chapel",
+      "scope": "Marriage index 1864–67, complete A and L sections",
+      "query": "Ashbell or Loom, including Ashbel and Lume",
+      "outcome": "no-match",
+      "note": "No matching couple in this index. Earlier marriages and civil returns remain unchecked.",
+      "sources": []
+    }
+  },
+  "claims": {
+    "C1": {
+      "question": "Q2",
+      "person": "P1",
+      "type": "parent",
+      "target": "P2",
+      "role": "birth mother",
+      "evidence": [
+        {
+          "source": "S1",
+          "text": "Birth mother Edda Loom.",
+          "informant": "Edda and Nils",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S2",
+          "text": "I gave birth yesterday at home, Quay 12.",
+          "informant": "Edda Loom",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "Edda’s letter ties the birth and house to Ada. She also helped make the declaration, so the accounts overlap.",
+      "scope": "L1–L3, civil birth, family letter and marriage declaration.",
+      "challenge": "Could the letter concern another baby? Both the name and house match.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "7f57a11b030e342111206a59ded67af602d2f9c51c007cb172410d39f3c78af8"
+        }
+      ]
+    },
+    "C2": {
+      "question": "Q2",
+      "person": "P1",
+      "type": "parent",
+      "target": "P3",
+      "role": "birth father",
+      "evidence": [
+        {
+          "source": "S1",
+          "text": "Birth father Nils Reedmere, sailmaker.",
+          "informant": "Edda and Nils",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Nils Reedmere, sailmaker",
+          "informant": "Nils, groom",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "indirect"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The parents identify Nils. His trade and house connect him to the groom.",
+      "scope": "L1–L3, civil birth, family letter and marriage declaration.",
+      "challenge": "The marriage alone would establish no paternity. The birth declaration names him directly.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "ce861b7607c02e902f1cd522b93c37380125d590dfcdffaeab746e1796faea2e"
+        }
+      ]
+    },
+    "C3": {
+      "question": "Q3",
+      "person": "P2",
+      "type": "parent",
+      "target": "P4",
+      "role": "birth mother",
+      "evidence": [
+        {
+          "source": "S4",
+          "text": "Birth mother Iva Ashbell.",
+          "informant": "Unidentified baptism informant",
+          "knowledge": "unknown",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Edda Loom, born 3 May 1867 at Quay 7, mother Iva Ashbell",
+          "informant": "Edda, bride",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The marriage and baptism agree on Edda’s birth date, house and mother.",
+      "scope": "L3, L5–L6, marriage, baptism and its index.",
+      "challenge": "The uncertain father does not change the separate, legible mother column.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "bf9eda83a07c06e1b2d3445b976ba6e1433671579733b07e76e5b683bc32de97"
+        }
+      ]
+    },
+    "C4": {
+      "question": "Q4",
+      "person": "P3",
+      "type": "parent",
+      "target": "P5",
+      "role": "birth father",
+      "evidence": [
+        {
+          "source": "S7",
+          "text": "Birth father Oren Reedmere, present and signing.",
+          "informant": "Oren Reedmere",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Nils Reedmere, sailmaker, born 2 April 1865 at Quay 12, father Oren Reedmere.",
+          "informant": "Nils, groom",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "Oren signed the birth entry. Nils later gave the same father, date and house.",
+      "scope": "L3–L4, marriage and birth entries.",
+      "challenge": "A second Nils would have to share all three details.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "a817c1b13f38722f6ad6d6c7e5a4423fbeb85edc5c20246892ae5f1905ba4c05"
+        }
+      ]
+    },
+    "C5": {
+      "question": "Q1",
+      "person": "P2",
+      "type": "parent",
+      "target": "P6",
+      "role": "birth father",
+      "evidence": [
+        {
+          "source": "S3",
+          "text": "father Marten Loom.",
+          "informant": "Edda, bride",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S5",
+          "text": "Father Marten Loom.",
+          "informant": "Index compiler",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S4",
+          "text": "Father M. Loom. Witness Marten Loom.",
+          "informant": "Unidentified baptism informant",
+          "knowledge": "unknown",
+          "bearing": "context",
+          "form": "indirect"
+        },
+        {
+          "source": "S6",
+          "text": "I, Matias Loom, bind my daughter Edda Loom, aged fourteen, of Quay 7.",
+          "informant": "Matias Loom",
+          "knowledge": "firsthand",
+          "bearing": "challenges",
+          "form": "indirect"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "Edda named Marten. The index appears to copy the witness’s name into the father field. S4 and S5 have one origin.",
+      "scope": "L3 and L5–L8. The 1867 civil return remains unseen.",
+      "challenge": "Matias claimed Edda as his daughter. Neither the initial nor the index distinguishes these men."
+    },
+    "C6": {
+      "question": "Q1",
+      "person": "P2",
+      "type": "parent",
+      "target": "P7",
+      "role": "birth father",
+      "evidence": [
+        {
+          "source": "S6",
+          "text": "I, Matias Loom, bind my daughter Edda Loom, aged fourteen, of Quay 7.",
+          "informant": "Matias Loom",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "indirect"
+        },
+        {
+          "source": "S4",
+          "text": "Father M. Loom. Witness Marten Loom.",
+          "informant": "Unidentified baptism informant",
+          "knowledge": "unknown",
+          "bearing": "context",
+          "form": "indirect"
+        },
+        {
+          "source": "S3",
+          "text": "father Marten Loom.",
+          "informant": "Edda, bride",
+          "knowledge": "secondhand",
+          "bearing": "challenges",
+          "form": "direct"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "The age and house fit. Matias could be the M. in the baptism, but the bond does not specify a birth relationship.",
+      "scope": "L3 and L5–L8. The 1867 civil return remains unseen.",
+      "challenge": "Edda named Marten at marriage. Matias could have raised her as a stepfather."
+    },
+    "C7": {
+      "question": "Q2",
+      "person": "P1",
+      "type": "name",
+      "value": "Ada Reedmere",
+      "evidence": [
+        {
+          "source": "S1",
+          "text": "Ada Reedmere.",
+          "informant": "Edda and Nils",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S2",
+          "text": "We have named our daughter Ada Reedmere.",
+          "informant": "Edda Loom",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "Both records use the full name.",
+      "scope": "L1–L3, civil birth, family letter and marriage declaration.",
+      "challenge": "The letter repeats the parents’ account. The civil entry is legible.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "79317db772a934fc114d3256405080503c7c93a98c87eeaa9911f81827b53997"
+        }
+      ]
+    },
+    "C8": {
+      "question": "Q3",
+      "person": "P2",
+      "type": "name",
+      "value": "Edda Loom",
+      "evidence": [
+        {
+          "source": "S4",
+          "text": "Edda Loom.",
+          "informant": "Unidentified baptism informant",
+          "knowledge": "unknown",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Edda Loom",
+          "informant": "Edda, bride",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "Edda used her baptismal name when marrying.",
+      "scope": "L3, L5–L6, marriage, baptism and its index.",
+      "challenge": "Her later signature as Edda Reedmere in S2 fits the marriage in S3.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "38a7d6a3ac68419f1aa891711dcec8ff2edda9a2542bd4b7257b42617a68db8a"
+        }
+      ]
+    },
+    "C9": {
+      "question": "Q4",
+      "person": "P3",
+      "type": "name",
+      "value": "Nils Reedmere",
+      "evidence": [
+        {
+          "source": "S7",
+          "text": "Nils Reedmere.",
+          "informant": "Oren Reedmere",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Nils Reedmere",
+          "informant": "Nils, groom",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The birth entry and groom’s declaration use the same name.",
+      "scope": "L3–L4, marriage and birth entries.",
+      "challenge": "The shared date and house distinguish the groom from a namesake.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "6cf3c42b45cac26fa557577a653b0051fdd2205b208b9f9a36d9d8c4fc375d14"
+        }
+      ]
+    },
+    "C10": {
+      "question": "Q3",
+      "person": "P4",
+      "type": "name",
+      "value": "Iva Ashbell",
+      "evidence": [
+        {
+          "source": "S4",
+          "text": "Iva Ashbell.",
+          "informant": "Unidentified baptism informant",
+          "knowledge": "unknown",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Iva Ashbell",
+          "informant": "Edda, bride",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "Both records spell Edda’s mother’s name identically.",
+      "scope": "L3, L5–L6, marriage, baptism and its index.",
+      "challenge": "The name is recorded in connection with this birth. Her own birth surname remains untested.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "c972f0f23ce51f9d078dce60baeb0dbbbd517884c25cb96c6b83cc54eb7146db"
+        }
+      ]
+    },
+    "C11": {
+      "question": "Q4",
+      "person": "P5",
+      "type": "name",
+      "value": "Oren Reedmere",
+      "evidence": [
+        {
+          "source": "S7",
+          "text": "Oren Reedmere",
+          "informant": "Oren Reedmere",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "Oren Reedmere",
+          "informant": "Nils, groom",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The father’s signature and the groom’s account agree.",
+      "scope": "L3–L4, marriage and birth entries.",
+      "challenge": "A shared surname alone would be insufficient. Oren signed in the father’s role.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "f7868fa349119aed06d840e78d18fa73b9660efa77e60dd096a36b3c026ff99a"
+        }
+      ]
+    },
+    "C12": {
+      "question": "Q2",
+      "person": "P1",
+      "type": "birth",
+      "date": "1892-06-14",
+      "place": "Brindlewake Quay",
+      "evidence": [
+        {
+          "source": "S1",
+          "text": "Born 14 June 1892. Brindlewake Quay 12.",
+          "informant": "Edda and Nils",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S2",
+          "text": "I gave birth yesterday at home, Quay 12.",
+          "informant": "Edda Loom",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The letter dated 15 June places the birth on the previous day.",
+      "scope": "L1–L3, civil birth, family letter and marriage declaration.",
+      "challenge": "The letter supports a birth date distinct from the date of the letter.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "9f9d66e1349b4be4afab91813831a1e709f6554e7b71e795c64ab4be6f908386"
+        }
+      ]
+    },
+    "C13": {
+      "question": "Q3",
+      "person": "P2",
+      "type": "birth",
+      "date": "1867-05-03",
+      "place": "Brindlewake Quay",
+      "evidence": [
+        {
+          "source": "S4",
+          "text": "Born 3 May 1867, Brindlewake Quay 7.",
+          "informant": "Unidentified baptism informant",
+          "knowledge": "unknown",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "born 3 May 1867 at Quay 7",
+          "informant": "Edda, bride",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The register labels this as the birth date and the bride repeats it.",
+      "scope": "L3, L5–L6, marriage, baptism and its index.",
+      "challenge": "A baptism date could differ. This claim uses only the explicit birth field.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "4aa6574d38825895e643a8672e3ba96575df2c085fa136b735b9e66193274db1"
+        }
+      ]
+    },
+    "C14": {
+      "question": "Q4",
+      "person": "P3",
+      "type": "birth",
+      "date": "1865-04-02",
+      "place": "Brindlewake Quay",
+      "evidence": [
+        {
+          "source": "S7",
+          "text": "Born 2 April 1865 at Brindlewake Quay 12.",
+          "informant": "Oren Reedmere",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        },
+        {
+          "source": "S3",
+          "text": "born 2 April 1865 at Quay 12",
+          "informant": "Nils, groom",
+          "knowledge": "secondhand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "support",
+      "analysis": "The civil birth entry and groom’s declaration agree.",
+      "scope": "L3–L4, marriage and birth entries.",
+      "challenge": "The shared father and house support the date’s attribution to the groom.",
+      "reviews": [
+        {
+          "by": "Fictional example",
+          "date": "2026-03-08",
+          "decision": "accept",
+          "fingerprint": "e159f8d9bc862bd686b527db94550ac817d2c66275ac898ace1e12ec99840ece"
+        }
+      ]
+    },
+    "C15": {
+      "question": "Q4",
+      "person": "P5",
+      "type": "event",
+      "date": "1863-10",
+      "place": "Windloom Slip",
+      "value": "Winter berth at the boatyard",
+      "evidence": [
+        {
+          "source": "S8",
+          "text": "October 1863. Oren Reedmere of Brindlewake took a bunk at Windloom Slip for the winter.",
+          "informant": "Boatyard clerk",
+          "knowledge": "unknown",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "Check the rent receipt for the signature found on the 1865 birth entry."
+    },
+    "C16": {
+      "question": "Q3",
+      "person": "P4",
+      "type": "event",
+      "date": "1866-06-11",
+      "place": "Bellwisp Parish",
+      "value": "Visit to the midsummer fair",
+      "evidence": [
+        {
+          "source": "S9",
+          "text": "11 June 1866. I reached Bellwisp Parish before the fair and sold my last blue shawl. Iva Ashbell.",
+          "informant": "Iva Ashbell",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "Two parishes share this name in the story. Look for a fair notice naming the district."
+    },
+    "C17": {
+      "question": "Q4",
+      "person": "P3",
+      "type": "event",
+      "date": "1887-04-22",
+      "place": "Rushlark Ferry",
+      "value": "Ferry crossing with a roll of sailcloth",
+      "evidence": [
+        {
+          "source": "S10",
+          "text": "22 April 1887. Nils Reedmere, sailmaker, crossed at Rushlark Ferry with one roll of cloth.",
+          "informant": "Ferry keeper",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "The trade fits the groom. Check the passenger stub for his home address."
+    },
+    "C18": {
+      "question": "Q3",
+      "person": "P2",
+      "type": "event",
+      "date": "1889-02",
+      "place": "Thimbleglass Mill",
+      "value": "Lodging at the weaving mill",
+      "evidence": [
+        {
+          "source": "S11",
+          "text": "February 1889. Edda Loom, aged twenty-one, from Quay 7, lodged at Thimbleglass Mill.",
+          "informant": "Mill housekeeper",
+          "knowledge": "unknown",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "The age and house fit the bride. Compare the room receipt with her marriage signature."
+    },
+    "C19": {
+      "question": "Q2",
+      "person": "P1",
+      "type": "event",
+      "date": "1912-09-04",
+      "place": "Cloudkeel Landing",
+      "value": "First letter from across the ocean",
+      "evidence": [
+        {
+          "source": "S12",
+          "text": "4 September 1912. I landed at Cloudkeel Landing this morning. The little cap you stitched came with me. Ada Reedmere.",
+          "informant": "Ada Reedmere",
+          "knowledge": "firsthand",
+          "bearing": "supports",
+          "form": "direct"
+        }
+      ],
+      "assessment": "pending",
+      "analysis": "The cap recalls the birth letter. Check the passenger list for Ada’s age and last address."
+    }
+  }
+}

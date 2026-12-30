@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Kinship · Family places</title>
+<style>
+:root{--ink:#163a34;--pine:#174d41;--muted:#58695f;--line:#d5d9cd;--paper:#fffef9;--serif:'Iowan Old Style','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f7f6ef;color:var(--ink);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,a{font:inherit;color:inherit;outline-offset:3px}
+button,input{border:0;background:none;padding:0}
+button,a,input[type=checkbox]{cursor:pointer}
+a{color:var(--pine);text-underline-offset:3px}
+button:hover,a:hover{color:#984527}
+h1,h2,p{margin:0}
+h1,h2,.serif{font:400 27px/1.17 var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(35px,3.8vw,56px);letter-spacing:-.04em}
+small,.small{font-size:13px;color:var(--muted)}
+.wrap{width:min(1430px,93%);margin:auto}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{min-height:77px;gap:18px}
+.brand{font:30px var(--serif);letter-spacing:-.045em;text-decoration:none;gap:9px}
+.back{font-weight:550;font-size:14px;text-decoration:none}
+.stamp{margin-left:auto;font-size:12px;font-weight:600;background:#e8efe7;border:1px solid #d6e0d1;border-radius:20px;padding:6px 12px}
+.demo{background:#f8ecd5;border-color:#e8d8b8;color:#80501f}
+.heading{margin:30px 0 22px;align-items:flex-end}
+.heading p{color:var(--muted);margin-top:7px}
+.switch{border:1px solid #bec9bb;background:var(--paper);display:flex;padding:4px;gap:3px;border-radius:10px}
+.switch button{padding:7px 15px;border-radius:7px;font-size:14px;font-weight:550}
+.switch [aria-pressed=true]{color:white;background:var(--pine)}
+.layout{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(330px,1fr);gap:20px;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.filters,.legend{padding:14px 18px;font-size:13px;font-weight:500}
+.filters .row{gap:4px}
+.filters button{padding:6px 10px;border-radius:6px}
+.filters [aria-pressed=true]{background:#e8efe6;font-weight:650}
+label{cursor:pointer;display:flex;align-items:center;gap:7px}
+input[type=checkbox]{margin:0;accent-color:var(--pine);width:16px;height:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#frame{height:clamp(430px,57vh,680px);position:relative;overflow:hidden;isolation:isolate;border-block:1px solid var(--line);background:#d6e7ea;touch-action:none;cursor:grab;outline-offset:-3px}
+#frame:active{cursor:grabbing}
+canvas,#pins{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#pins button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border-radius:50%;display:grid;place-items:center;filter:drop-shadow(0 2px 3px #18342745)}
+#pins button span{position:absolute;top:100%;margin-top:3px;background:#fffef9f0;padding:2px 7px;border-radius:5px;font-weight:650;font-size:12px;white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis}
+#pins button:hover,#pins button:focus-visible,#pins button.active{z-index:2;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--pine)}
+#pins button.active span{color:white;background:var(--pine)}
+.tools{display:grid;gap:1px;position:absolute;top:15px;left:15px;box-shadow:0 1px 5px #163a342b;border-radius:8px;overflow:hidden;background:var(--line)}
+.tools button{display:grid;place-items:center;width:37px;height:37px;background:var(--paper);font-size:22px}
+.tools button:focus-visible{outline-offset:-3px}
+#scale{position:absolute;left:16px;bottom:13px;font-size:11px;text-shadow:0 0 3px white;text-align:center;border:solid var(--ink);border-width:0 1px 2px;line-height:1}
+#empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:17px 22px;border-radius:9px;max-width:330px;width:72%;text-align:center;background:var(--paper);box-shadow:0 1px 8px #163a3424}
+.legend span,.place,.eventTitle{display:flex;align-items:center;gap:9px}
+.legend svg,.place svg,.eventTitle svg{flex-shrink:0}
+.legend{gap:12px 20px}
+.legend details{margin-left:auto}
+.legend details[open]{width:100%}
+summary{cursor:pointer}
+.legend details p{margin:8px 0}
+#generations{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+.find{padding:17px;border-bottom:1px solid var(--line)}
+#query{background:white;border:1px solid #bec9bb;padding:11px 12px;border-radius:8px;width:100%;font-size:15px}
+#list{max-height:calc(clamp(430px,57vh,680px) + 32px);overflow:auto;overscroll-behavior:contain}
+.place{width:100%;text-align:left;padding:17px 20px;border-bottom:1px solid #e3e5dc;gap:13px}
+.place:hover,.place.over{background:#eff2e9}
+.place .serif{display:block;font-size:21px;margin-bottom:4px}
+.place>span,.eventTitle>div{flex:1;min-width:0}
+#list{overflow-wrap:anywhere}
+.panel{padding:21px}
+.kicker{font-size:11px;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.note{background:#eef1e8;border-radius:8px;padding:12px;font-size:13px;margin-top:12px}
+.event{padding:16px 0;border-top:1px solid var(--line);margin-top:16px}
+.event+.event{margin-top:0}
+.event p,.panel h2,.panel p{margin-top:8px}
+.event .serif{font-size:21px}
+.pill{display:inline-block;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:600;background:#e4efe2}
+.lead{background:#faeacb;color:#854a1a}
+.references{margin-top:9px;font-size:13px}
+.references li{margin-top:7px}
+.references ul{padding-left:17px}
+footer{padding:20px 0 32px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}#frame{height:clamp(320px,51vh,580px)}.heading{margin:20px 0}.legend details{margin-left:0}#list{max-height:none}}
+@media(max-width:580px){header .wrap{gap:10px;min-height:63px}.brand{font-size:22px}.brand svg{width:23px}.back{font-size:13px}.stamp{font-size:10px;padding:4px 8px}.filters,.legend{padding:11px;font-size:12px}.filters button{padding:6px 8px}.legend{gap:6px 14px}#query{font-size:16px}.heading{gap:10px}.tools{top:8px;left:8px}.tools button{width:32px;height:34px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+ <a class="brand row" href="index.html"><svg width="37" height="43" viewBox="0 0 40 48" fill="none" stroke="#174d41" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+ <path d="M20 42V14m0 16Q18 22 9 19m11 7q1-8 9-11M20 40q-1-8-12-10m12 6q3-7 12-10M12 43q7-2 8-6 2 5 8 6"/>
+ <g fill="#174d41" stroke-width=".55"><path d="M20 17Q13 11 20 2q6 8 0 15ZM13 21Q3 22 3 12q9 0 10 9ZM26 18q-1-9 10-10 0 9-10 10ZM12 32Q2 35 1 25q9-1 11 7ZM28 28q2-9 11-8-2 10-11 8Z"/></g></svg>Kinship</a>
+ <a class="back" href="index.html">← Notebook</a>
+ <span id="stamp" class="stamp"></span>
+</div></header>
+<main class="wrap">
+ <div class="row heading between">
+  <div><h1>Family places</h1><p id="stats" aria-live="polite"></p></div>
+  <div class="switch" role="group" aria-label="Map extent"><button data-view="lithuania">Lithuania</button><button data-view="world">World</button></div>
+ </div>
+ <div class="layout">
+  <section class="box" aria-label="Family map">
+   <div class="row between filters">
+    <div class="row" role="group" aria-label="Family branch">
+     <button data-side="all">All branches</button>
+     <button data-side="father"><i class="dot" style="background:#286796"></i>Paternal</button>
+     <button data-side="mother"><i class="dot" style="background:#af483c"></i>Maternal</button>
+    </div>
+    <label><input id="candidates" type="checkbox" checked>Include leads</label>
+   </div>
+   <div id="frame" tabindex="0" role="region" aria-label="Map. Arrow keys pan, plus and minus zoom, Home resets. All places also appear in the list.">
+    <canvas id="geo" aria-hidden="true"></canvas>
+    <div id="pins"></div>
+    <div class="tools">
+     <button id="plus" aria-label="Zoom in" title="Zoom in">+</button>
+     <button id="minus" aria-label="Zoom out" title="Zoom out">−</button>
+     <button id="home" aria-label="Reset view" title="Reset view"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7V1H7M11 1H17V7M17 11V17H11M7 17H1V11"/></svg></button>
+    </div>
+    <div id="scale"></div><div id="empty" hidden></div>
+   </div>
+   <div class="legend row">
+    <span id="reviewed">Reviewed</span><span id="lead">Lead</span><span id="mixed">Shared place</span>
+    <details><summary>How to read the map</summary>
+     <p id="origin"></p><div id="generations"></div>
+     <p>Blue marks the paternal side and red the maternal side. Green marks the focus person or an unassigned branch. Rings combine events. A number counts nearby places. Select it to explore the group.</p>
+     <p>Solid arcs show accepted claims. Broken arcs mark open claims or uncertain locations. A marker can represent a whole region. Check the precision and sources before drawing conclusions.</p>
+    </details>
+   </div>
+  </section>
+  <aside class="box" id="browser">
+   <div class="find"><input id="query" type="search" aria-label="Find a place, person, year or event" placeholder="Find a place, person, year or event"></div>
+   <div id="list"></div>
+  </aside>
+ </div>
+ <footer class="row between small"><span id="privacy"></span><span>Modern boundaries · Made with Natural Earth</span></footer>
+</main>
+<noscript>Enable JavaScript locally to explore this offline map.</noscript>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+'use strict';
+const {places,focus,unmapped,base,demo}=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const count=(n,label)=>n+' '+label+(n===1?'':'s');
+const colors={father:['#21577d','#3178aa','#5495bd','#79aac7','#99bfd4'],
+              mother:['#a23530','#bc5946','#cd7761','#db9989','#e1b4a0'],
+              other:['#20594a','#357162','#529081','#72a69b','#95bcb4']};
+const branchNames={father:'Paternal',mother:'Maternal',both:'Both branches',other:'Other'};
+function marker(events,size=32,number=0){
+  const bands=new Map();
+  for(const e of events){
+    const level=e.distance==null?4:Math.min(4,Math.max(0,e.distance-1));
+    for(const side of e.side==='both'?['father','mother']:[e.side]){
+      const color=colors[side][level];
+      bands.set(color+e.candidate,{color,lead:e.candidate});
+    }
+  }
+  const span=100/bands.size;
+  let rings='',n=0;
+  for(const {color,lead} of bands.values()){
+    const sections=lead?Math.max(2,Math.round(span/9)):1;
+    const step=span/sections;
+    for(let i=0;i<sections;i++){
+      const length=step*(lead ? .62 : 1);
+      rings+=`<circle cx="20" cy="20" r="13.5" pathLength="100" fill="none" stroke="${color}" stroke-width="8" stroke-dasharray="${length} 100" stroke-dashoffset="-${n*span+i*step}"/>`;
+    }
+    n++;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#fffef9" stroke="#b3bfac"/><g transform="rotate(-90 20 20)">${rings}</g>${number?`<text x="20" y="24" font-size="${number>99?8:11}" font-weight="700" fill="#163a34" text-anchor="middle">${number}</text>`:''}</svg>`;
+}
+const sample=(side='father',distance=1,candidate=false)=>({side,distance,candidate});
+$('stamp').textContent=demo?'Fictional example':'Private case';
+$('stamp').classList.toggle('demo',demo);
+$('privacy').textContent=demo?'Invented places and events on a real basemap.':'Confidential · This file contains family events and coordinates.';
+$('origin').textContent=focus?'Generations counted from '+focus+'. Lighter shades are further back or unknown.':'Set a focus person to see generation distances.';
+$('reviewed').insertAdjacentHTML('afterbegin',marker([sample()],21));
+$('lead').insertAdjacentHTML('afterbegin',marker([sample('mother',1,true)],21));
+$('mixed').insertAdjacentHTML('afterbegin',marker([sample('both')],21));
+$('generations').innerHTML=['Parent','Grandparent','3 generations','4 generations','5+ or unknown'].map((label,i)=>
+  `<span>${marker([sample('both',i+1)],21)}${label}</span>`).join('');
+
+// Keep the national map at the appropriate latitude. The world view spans all longitudes.
+const local=p=>p.lon>=20.7&&p.lon<=27&&p.lat>=53.8&&p.lat<=56.6;
+const frame=$('frame'),canvas=$('geo'),ctx=canvas.getContext('2d');
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+let view=!places.length||places.some(local)?'lithuania':'world';
+let side='all',visible=[],selected=null,groups=[],width,height,redraw=0;
+let cx,cy,k,ratio,minZoom,maxZoom;
+const xy=(lon,lat)=>[(lon-cx)*ratio*k+width/2,(cy-lat)*k+height/2];
+function bounds(){
+  ratio=view==='lithuania'?Math.cos(55.2*Math.PI/180):1;
+  minZoom=view==='lithuania'?Math.min((width-60)/(6.1*ratio),(height-60)/2.8)
+                           :Math.min((width-42)/360,(height-44)/180);
+  minZoom=Math.max(.2,minZoom);
+  maxZoom=view==='lithuania'?minZoom*128:minZoom*1024;
+}
+function home(){
+  bounds();
+  [cx,cy]=view==='lithuania'?[23.85,55.15]:[0,0];
+  k=minZoom;
+  schedule();
+}
+function move(x,y){
+  cx=clamp(x,view==='lithuania'?20.7:-180,view==='lithuania'?27:180);
+  cy=clamp(y,view==='lithuania'?53.8:-90,view==='lithuania'?56.6:90);
+  schedule();
+}
+function zoom(factor,x=width/2,y=height/2){
+  const before=k;
+  k=clamp(k*factor,minZoom,maxZoom);
+  if(k===minZoom){home();return}
+  move(cx+(x-width/2)*(1/before-1/k)/ratio,cy-(y-height/2)*(1/before-1/k));
+}
+function fit(items){
+  const xs=items.map(p=>p.lon),ys=items.map(p=>p.lat);
+  const x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys);
+  k=clamp(Math.min((width-125)/((x2-x1)*ratio),(height-125)/(y2-y1)),minZoom,maxZoom);
+  move((x1+x2)/2,(y1+y2)/2);
+}
+function schedule(){
+  if(!redraw)redraw=requestAnimationFrame(paint);
+}
+function resize(){
+  const scale=Math.min(3,window.devicePixelRatio||1);
+  width=frame.clientWidth;height=frame.clientHeight;
+  canvas.width=width*scale;canvas.height=height*scale;
+  ctx.setTransform(scale,0,0,scale,0,0);
+  const level=k/minZoom;
+  if(!level||level===1){home();return}
+  bounds();k=minZoom*level;schedule();
+}
+function layer(paths,fill,line,weight){
+  if(!paths)return;
+  ctx.beginPath();
+  for(const path of paths){
+    for(let i=0;i<path.length;i++){
+      const [x,y]=xy(...path[i]);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+  }
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(line){ctx.strokeStyle=line;ctx.lineWidth=weight;ctx.stroke()}
+}
+function backdrop(){
+  const data=base[view];
+  ctx.clearRect(0,0,width,height);
+  ctx.lineJoin='round';
+  layer(data.land,'#eeeee1','#c4c9ba',.85);
+  layer(data.outline,'#e1ead5','#799481',1.55);
+  layer(data.rivers,null,'#a4cdd5',1.2);
+  layer(data.lakes,'#b3d5da','#96c0cb',.6);
+  ctx.font='12px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#f0f3e8';
+  for(const [lon,lat,label] of data.cities||[]){
+    const [x,y]=xy(lon,lat);
+    const textWidth=ctx.measureText(label).width+8;
+    if(groups.some(g=>g.x>x-76&&g.x<x+textWidth+76&&Math.abs(g.y-y)<48))continue;
+    ctx.fillStyle='#748375';ctx.beginPath();ctx.arc(x,y,2.4,0,2*Math.PI);ctx.fill();
+    ctx.strokeText(label,x+6,y+4);ctx.fillText(label,x+6,y+4);
+  }
+  const pixels=k*ratio/(111.32*Math.max(.01,Math.cos(cy*Math.PI/180)));
+  const unit=Math.pow(10,Math.floor(Math.log10(95/pixels)));
+  const km=[5,2,1].map(n=>n*unit).find(n=>n*pixels<=95)||unit;
+  $('scale').textContent=km<1?Math.round(km*1000)+' m':km+' km';
+  $('scale').style.width=km*pixels+'px';
+}
+function cluster(){
+  const result=[];
+  for(const p of visible){
+    const [x,y]=xy(p.lon,p.lat);
+    if(x<0||y<0||x>width||y>height)continue;
+    const g=result.find(a=>Math.hypot(a.x-x,a.y-y)<42);
+    if(g){
+      g.items.push(p);
+      g.x+=(x-g.x)/g.items.length;g.y+=(y-g.y)/g.items.length;
+    }else result.push({x,y,items:[p]});
+  }
+  return result;
+}
+function paint(){
+  redraw=0;
+  groups=cluster();
+  backdrop();
+  const labels=[];
+  $('pins').innerHTML=groups.map(({x,y,items},i)=>{
+    const multiple=items.length>1;
+    const title=multiple?count(items.length,'place'):items[0].name;
+    const withLabel=x>63&&x<width-63&&y<height-52&&
+      !labels.some(l=>Math.abs(l.x-x)<138&&Math.abs(l.y-y)<26)&&
+      !groups.some(g=>g.y>y&&g.y-y<62&&Math.abs(g.x-x)<87);
+    if(withLabel)labels.push({x,y});
+    const label=items.map(p=>p.name).join(' · ');
+    return `<button data-group="${i}" class="${items.includes(selected)?'active':''}" style="left:${x}px;top:${y}px" aria-label="${esc(label)}" title="${esc(label)}">
+      ${marker(items.flatMap(p=>p.events),multiple?42:34,multiple?items.length:0)}${withLabel?`<span>${esc(title)}</span>`:''}</button>`;
+  }).join('');
+}
+function source(s){
+  return `<li><a href="index.html#${s.id}">${s.id} · ${esc(s.bearing)}</a> · ${esc(s.citation)}, ${esc(s.locator)}
+    ${s.url?external(s.url,'Record ↗'):''}</li>`;
+}
+function external(url,label){
+  return `<a rel="noopener noreferrer" target="_blank" href="${esc(url)}">${label}</a>`;
+}
+function eventCard(e){
+  const title=[e.year,e.kind].filter(Boolean).join(' · ');
+  const info=e.distance===0?'Focus person':[branchNames[e.side],e.distance==null?'':count(e.distance,'generation')].filter(Boolean).join(' · ');
+  return `<article class="event">
+    <div class="eventTitle">${marker([e],26)}<div><div class="serif">${esc(e.person)}</div><small>${info}</small></div>
+    <span class="pill ${e.candidate?'lead':''}">${e.candidate?'Lead':'Reviewed'}</span></div>
+    <p><b>${esc(title)}</b></p>${e.detail?`<p>${esc(e.detail)}</p>`:''}
+    <p class="small">${e.claim} · ${esc(e.state)}${e.candidate&&e.state==='accepted'?' · location uncertain':''}</p>
+    <details class="references"><summary>${count(e.sources.length,'citation')}</summary><ul>${e.sources.map(source).join('')}</ul></details>
+  </article>`;
+}
+const back='<button class="back" data-action="back">← All places</button>';
+function show(p){
+  selected=p;
+  k=Math.max(k,minZoom*(view==='world'?4:1.55));
+  move(p.lon,p.lat);
+  $('list').innerHTML=`<div class="panel">
+    <div class="row between">${back}<button data-action="focus" class="back">Zoom in ＋</button></div>
+    <h2>${esc(p.name)}</h2><p class="small">${esc([p.region,p.precision].filter(Boolean).join(' · '))} · ${p.lat}, ${p.lon}</p>
+    ${p.note?`<p class="note">${esc(p.note)}</p>`:''}${p.url?external(p.url,'Place reference ↗'):''}
+    ${[...p.events].sort((a,b)=>a.candidate-b.candidate||a.year.localeCompare(b.year)).map(eventCard).join('')}
+  </div>`;
+  $('list').scrollTop=0;
+}
+function cards(items=visible){
+  selected=null;
+  const intro=items===visible?'':`<div class="row between panel">${back}<span class="small">${count(items.length,'nearby place')}</span></div>`;
+  const rows=items.map(p=>`<button class="place" data-index="${visible.indexOf(p)}">
+    ${marker(p.events,32)}<span><span class="serif">${esc(p.name)}</span><small>${esc([p.region,count(p.events.length,'event')].filter(Boolean).join(' · '))}</small></span>›</button>`).join('');
+  $('list').innerHTML=intro+rows+`<div class="row between panel small"><span>${count(items.length,'place')}</span><button class="back" data-action="reset">Reset filters</button></div>`;
+  $('list').scrollTop=0;
+  schedule();
+}
+function filter(){
+  const terms=norm($('query').value).split(/\s+/).filter(Boolean);
+  visible=[];
+  let outside=0;
+  for(const p of places){
+    const events=p.events.filter(e=>{
+      if(side!=='all'&&e.side!==side&&e.side!=='both')return false;
+      if(e.candidate&&!$('candidates').checked)return false;
+      const text=norm([p.name,p.region,e.person,e.pid,e.year,e.kind,e.claim,e.detail,...e.sources.map(s=>s.id)].join(' '));
+      return terms.every(t=>text.includes(t));
+    });
+    if(!events.length)continue;
+    if(view==='lithuania'&&!local(p)){outside++;continue}
+    visible.push({...p,events});
+  }
+  visible.sort((a,b)=>b.events.length-a.events.length||a.name.localeCompare(b.name));
+  const stats=[count(visible.length,'place'),count(visible.reduce((n,p)=>n+p.events.length,0),'event')];
+  if(outside)stats.push(outside+' more in World');
+  if(unmapped.length)stats.push(unmapped.length+' unmapped');
+  $('stats').textContent=stats.join('  ·  ');
+  $('empty').hidden=visible.length>0;
+  $('empty').textContent=!places.length?'Add coordinates for recorded places in private/places.json and run python3 family.py map.':
+    outside?'Matches are outside this area. Switch to World.':'No matches. Try another spelling or reset the filters.';
+  document.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===side)));
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  cards();
+  home();
+  if(terms.length&&visible.length>1)fit(visible);
+  if(terms.length&&visible.length===1){k=minZoom*2;move(visible[0].lon,visible[0].lat)}
+}
+document.addEventListener('click',ev=>{
+  const button=ev.target.closest('button');
+  if(!button)return;
+  const d=button.dataset;
+  if(d.view){view=d.view;filter()}
+  if(d.side){side=d.side;filter()}
+  if(d.action==='reset'){side='all';$('query').value='';$('candidates').checked=true;filter()}
+  if(d.action==='back'){cards();home()}
+  if(d.action==='focus'){zoom(2);move(selected.lon,selected.lat);frame.scrollIntoView({block:'center'})}
+  if(d.index!=null)show(visible[Number(d.index)]);
+  if(d.group!=null){
+    const {items}=groups[Number(d.group)];
+    if(items.length===1)show(items[0]);else{cards(items);fit(items)}
+    if(innerWidth<=1000)$('browser').scrollIntoView({block:'start'});
+  }
+});
+$('candidates').onchange=filter;
+$('query').oninput=filter;
+$('plus').onclick=()=>zoom(1.65);
+$('minus').onclick=()=>zoom(1/1.65);
+$('home').onclick=()=>{cards();home()};
+frame.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return;
+  e.preventDefault();
+  const r=frame.getBoundingClientRect();
+  zoom(Math.exp(-clamp(e.deltaY,-150,150)/320),e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+frame.onkeydown=e=>{
+  const actions={'+':()=>zoom(1.6),'=':()=>zoom(1.6),'-':()=>zoom(1/1.6),Home:home,
+    ArrowUp:()=>move(cx,cy+55/k),ArrowDown:()=>move(cx,cy-55/k),
+    ArrowLeft:()=>move(cx-55/k/ratio,cy),ArrowRight:()=>move(cx+55/k/ratio,cy)};
+  if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]()}
+};
+const pointers=new Map();
+frame.onpointerdown=e=>{
+  if(e.target.closest('button')||e.button!==0)return;
+  frame.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
+};
+frame.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return;
+  const [x,y]=pointers.get(e.pointerId);
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pointers.size===1)move(cx-(e.clientX-x)/k/ratio,cy+(e.clientY-y)/k);
+  if(pointers.size===2){
+    const [a,b]=[...pointers].find(([id])=>id!==e.pointerId)[1];
+    const rect=frame.getBoundingClientRect();
+    zoom(Math.hypot(e.clientX-a,e.clientY-b)/Math.max(1,Math.hypot(x-a,y-b)),(a+x)/2-rect.left,(b+y)/2-rect.top);
+  }
+};
+frame.onpointerup=frame.onpointercancel=frame.onlostpointercapture=e=>pointers.delete(e.pointerId);
+new ResizeObserver(resize).observe(frame);
+resize();
+filter();
+</script>
+</body>
+</html>

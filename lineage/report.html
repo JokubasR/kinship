@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Kinship · Family research</title>
+<style>
+:root{--ink:#163a34;--pine:#174d41;--line:#d5d9cd;--muted:#58695f;--faded:#ebeee4;--paper:#fffef9;--gold:#915120;--rust:#9c4a2e;--serif:'Iowan Old Style','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#f7f6ef;font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button{padding:0;text-align:left}
+button,a,select,input{outline-offset:4px}
+button:hover,a:hover{color:var(--rust)}
+a{color:var(--pine)}
+svg{display:block;flex-shrink:0}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;text-wrap:pretty;line-height:1.13}
+h1{font-size:clamp(35px,3.8vw,56px);letter-spacing:-.04em}
+h2{font-size:29px;letter-spacing:-.025em}
+h3{font-size:22px}
+p,li,blockquote,button{overflow-wrap:anywhere}
+p+p{margin-top:12px}
+small,.small{font-size:13px;color:var(--muted)}
+.kicker{color:var(--muted);font:600 11px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wrap{width:min(1430px,93%);margin:auto}
+header{border-bottom:1px solid #c9cfc1;background:var(--paper)}
+.flex{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.head{min-height:77px;gap:25px}
+.brand{font:30px var(--serif);letter-spacing:-.045em;gap:10px}
+nav{display:flex;align-self:stretch;gap:clamp(16px,3vw,49px)}
+nav button,nav a{font-weight:500;position:relative;font-size:14px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none}
+nav .current{color:var(--pine);font-weight:650}
+nav .current:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--pine)}
+.stamp{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#80501f;background:#f8ecd5;border:1px solid #e8d8b8;border-radius:20px;padding:6px 12px}
+.stamp.private{background:#e8efe7;color:var(--pine);border-color:#d6e0d1}
+.headline{margin:37px 0 25px;align-items:flex-end;flex-wrap:wrap}
+.headline p{margin-top:10px;color:var(--muted)}
+.titleline{margin-bottom:10px}
+.box{border:1px solid var(--line);border-radius:13px;background:var(--paper);overflow:hidden}
+select,input,.outline,.solid{padding:10px 15px;border:1px solid #bec9bb;background:var(--paper);font-weight:550;font-size:14px;border-radius:8px}
+select{max-width:230px;padding-right:24px}
+input{cursor:text;font-weight:400;width:100%}
+.solid,.outline{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.solid{background:var(--pine);color:white;border-color:var(--pine)}
+.solid:hover{background:#226552;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(325px,1fr);gap:22px;align-items:start}
+.plane{overflow:auto;background-color:#f0f2e9;background-image:radial-gradient(#879d8e52 .85px,transparent 1px);background-size:18px 18px}
+.pedigree{display:flex;min-width:max-content;justify-content:center;padding:35px 20px;align-items:flex-end;min-height:482px}
+.branch{display:flex;flex-direction:column;align-items:center;position:relative;justify-content:flex-end;flex:auto}
+.parents{display:flex;justify-content:center;position:relative;align-items:flex-end;min-width:100%}
+.parents>.branch{padding-bottom:29px}
+.parents>.branch:after,.parents:after{content:"";position:absolute;bottom:0;left:50%;height:29px;border-left:1.5px solid #7c9786}
+.parents:after{bottom:-29px}
+.parents .arms{position:absolute;height:1.5px;background:#7c9786;bottom:0;left:0;right:0}
+.parents>.branch:first-child>.arms{left:50%}
+.parents>.branch:last-child>.arms{right:50%}
+.branch>.node{margin:0 10px}
+.parents+.node{margin-top:29px}
+.node{width:181px;min-height:98px;padding:13px 10px;border:1px solid #adbeae;border-radius:9px;box-shadow:0 3px 4px #173a3010;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;transition:box-shadow .16s}
+.node .serif{font-size:19px;line-height:1.12;letter-spacing:-.02em}
+.node .kicker{font-size:10px;letter-spacing:.11em}
+.node small{font-size:12px}
+.node:hover,.node.chosen{box-shadow:0 0 0 3px #8eaf9d55;border-color:var(--pine)}
+.node.root{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+.root small,.root .kicker{color:#daeadf}
+.node.gap{background:#fff7e7;color:#854a1a;border:1.5px dashed #b97e42;box-shadow:none}
+.node.gap small,.node.gap .kicker{color:#854a1a}
+.branch.unknown:after{border-left:1.5px dashed #b97e42}
+.strip{padding:17px 23px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.dot{width:8px;height:8px;display:inline-block;margin-right:6px;border-radius:50%;background:var(--pine)}
+.dot.open{background:#fff4d6;border:1.5px solid #af652f}
+.pad{padding:clamp(20px,2.4vw,36px)}
+.folder{display:flex;flex-direction:column;gap:22px}
+.folder h2{line-height:1.18}
+.accent{color:var(--rust)}
+.row{display:block;width:100%;border-top:1px solid var(--line);padding:16px 0}
+.row:last-child{padding-bottom:0}
+.row .serif{font-size:20px;display:block;margin-bottom:5px}
+.row:hover .small{color:inherit}
+.note{padding:16px 19px;background:#eef2e8;border-radius:8px;line-height:1.48}
+.note .kicker{margin-bottom:8px;color:var(--pine)}
+.badge{font-size:11px;letter-spacing:.02em;border-radius:6px;background:#ebece5;padding:4px 8px;white-space:nowrap;font-weight:550}
+.accepted,.found,.closed{background:#e4efe2;color:#25583f}
+.disputed,.revisit,.rejected,.blocked{background:#f9e7dc;color:#953e24}
+.open,.ready,.partial{background:#f6ead1;color:#754112}
+.stack>*+*{margin-top:16px}
+.stack.tight>*+*{margin-top:9px}
+.grid{display:grid;grid-template-columns:minmax(265px,1fr) minmax(0,2fr);align-items:start;gap:22px}
+.list{padding:9px}
+.list button{display:block;padding:14px;border-radius:7px;width:100%}
+.list button.active,.list button:hover{background:var(--faded);color:var(--ink)}
+.list button.active{box-shadow:inset 3px 0 var(--pine)}
+.list .small{display:block;margin-bottom:5px}
+.list .search{margin:7px 5px 13px}
+.no{font:13px ui-monospace,Menlo,monospace;color:var(--muted);margin-right:12px}
+hr{margin:23px 0;border:none;border-top:1px solid var(--line)}
+blockquote{font:20px/1.55 var(--serif);white-space:pre-wrap;padding:10px 0 10px 20px;border-left:3px solid #b98f54}
+.flow{white-space:pre-wrap;line-height:1.67;overflow-wrap:anywhere}
+.copytext{user-select:all}
+.call{display:inline-block;color:var(--pine);border-bottom:1px solid #8eafa5;font-size:14px;margin-right:8px}
+details{border-top:1px solid var(--line);padding:15px 0}
+details[open] summary{margin-bottom:14px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .title:before{content:'＋';color:var(--muted);margin-right:8px}
+details[open] summary .title:before{content:'−'}
+.evidence{padding:14px 0 14px 16px;border-left:2px solid #a1b9a7}
+.evidence.challenges{border-left-color:#b65b35}
+.evidence .small{margin-top:5px}
+.start{padding:clamp(28px,5vw,70px);background:var(--pine);color:var(--paper);min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:23px}
+.start h2{font-size:clamp(34px,4vw,60px);max-width:15ch}
+.start p{max-width:45ch;color:#e3eadc;font-size:17px}
+.start button{color:var(--pine)}
+.step{display:flex;gap:18px}
+.step .serif{font-size:24px;color:var(--gold)}
+footer{margin:30px 0;border-top:1px solid var(--line);padding:20px 0 32px}
+@media(min-width:1001px){.list{max-height:73vh;overflow:auto;position:sticky;top:15px}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.list{max-height:240px;overflow:auto}.head{flex-wrap:wrap;padding-top:16px;gap:10px}nav{width:100%;order:3;gap:26px;overflow:auto}nav button{height:50px}.headline{margin:24px 0 20px}.wrap{width:93%}.pad{padding:24px}.pedigree{min-height:0}}
+@media(max-width:650px){.pedigree{padding:22px 4px}.branch>.node{margin-left:3px;margin-right:3px}.node{width:clamp(103px,28vw,148px);padding:10px 4px;min-height:100px}.node .serif{font-size:16px}.node .kicker{font-size:9px;letter-spacing:.03em}.node small{font-size:11px}.parents>.branch{padding-bottom:21px}.parents+.node{margin-top:21px}.parents:after{bottom:-21px;height:21px}.parents>.branch:after{height:21px}.strip{padding:13px}.strip .hint{display:none}.headline p{font-size:14px}.head .brand{font-size:25px}.stamp{font-size:11px;padding:5px 9px}nav{gap:20px}nav button{font-size:13px}.headline label{width:100%;justify-content:space-between}.pad{padding:19px}nav svg{display:none}.flex.between{flex-wrap:wrap}}
+@media print{body{background:white}header nav,select,input,.list,.solid,.outline{display:none}.layout,.grid{display:block}.box{overflow:visible;margin-bottom:15px}.plane{overflow:visible}.node{color:black!important}.node>*{color:black!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex between head">
+<div class="brand flex"><svg width="37" height="43" viewBox="0 0 40 48" fill="none" stroke="#174d41" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+<path d="M20 42V14m0 16Q18 22 9 19m11 7q1-8 9-11M20 40q-1-8-12-10m12 6q3-7 12-10M12 43q7-2 8-6 2 5 8 6"/>
+<g fill="#174d41" stroke-width=".55"><path d="M20 17Q13 11 20 2q6 8 0 15ZM13 21Q3 22 3 12q9 0 10 9ZM26 18q-1-9 10-10 0 9-10 10ZM12 32Q2 35 1 25q9-1 11 7ZM28 28q2-9 11-8-2 10-11 8Z"/></g></svg>Kinship</div>
+<nav id="tabs" aria-label="Workspace"></nav>
+<div class="stamp" id="stamp"></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="wrap"><footer class="flex between small"><span id="privacy"></span><span>Kinship &nbsp; / &nbsp; Research notebook</span></footer></div>
+<noscript>Enable JavaScript locally to view this offline report.</noscript>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+'use strict';
+const {case:book,states,prompts,demo}=JSON.parse(document.getElementById('data').textContent);
+const {people,questions,claims,sources,searches}=book;
+const $=id=>document.getElementById(id);
+const entries=Object.entries;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=x=>`<span class="badge ${esc(x)}">${esc(x)}</span>`;
+const kicker=x=>`<div class="kicker">${esc(x)}</div>`;
+const icon=d=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const button=(act,id,text,style='call')=>`<button class="${style}" data-act="${act}" data-id="${esc(id)}">${text}</button>`;
+const arrow=icon("M4 12h16m-6-6 6 6-6 6");
+const count=(n,label)=>n+' '+label+(n===1?'':'s');
+const name=p=>esc(people[p].label);
+const all=entries(claims);
+const ok=all.filter(([k])=>states[k]==='accepted');
+const parents=p=>ok.filter(([,c])=>c.type==='parent'&&c.person===p);
+const peopleIDs=Object.keys(people),sourceIDs=Object.keys(sources);
+const qIDs=Object.keys(questions).sort((a,b)=>questions[a].priority-questions[b].priority);
+const openQ=qIDs.filter(k=>questions[k].status!=='closed');
+let root=peopleIDs[0], selected=null, qID=openQ[0]||qIDs[0], sid=sourceIDs[0], pi=0, tab='Tree';
+const tabs=[
+ ['Tree','M12 8v4M5 16v-4h14v4M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z'],
+ ['Research','M10 5h11M10 12h11M10 19h11M2 5l2 2 3-4M2 12l2 2 3-4M2 19l2 2 3-4'],
+ ['Sources','M2 6h20V2H2zM4 6v15h16V6M9 11h6'],
+ ['Prompts','M4 3h16v14H9l-5 4zM8 8h8M8 12h5']
+];
+$('stamp').textContent=demo?'Fictional example':'Private case';
+$('stamp').classList.toggle('private',!demo);
+$('privacy').textContent=demo?'All people, places and records in this example are invented.':'Confidential · This offline file contains the entire case, including notes.';
+function title(text,note,control=''){
+  return `<div class="headline flex between"><div><h1>${esc(text)}</h1><p>${esc(note)}</p></div>${control}</div>`;
+}
+function start(){
+  return `<div class="layout"><div class="start box"><h2>Start with a story you already know.</h2>
+  <p>Choose one deceased relative and an event you can place roughly in time. A family memory is enough to begin.</p>
+  ${button('prompt',0,'Open the intake prompt '+arrow,'outline')}</div>
+  <aside class="box pad folder"><h2>First session</h2>
+  ${[['Pick one person','Use aliases for anyone living or possibly living.'],['Describe a clue','A note on the back of a photograph can give us a place, a date or a witness.'],['Name the gap','Which record could confirm or rule out the connection?']].map(([a,b],i)=>`<div class="step"><span class="serif">0${i+1}</span><div><strong>${a}</strong><p>${b}</p></div></div>`).join('')}
+  <div class="note small">Use the prompt in the project chat. Only share details you are comfortable sending to a hosted model.</div></aside></div>`;
+}
+function branch(p,depth=0,role='Focus person'){
+  const birth=ok.find(([,c])=>c.type==='birth'&&c.person===p)?.[1]?.date;
+  let upper='';
+  if(depth<2){
+    let nodes=parents(p).map(([,c])=>branch(c.target,depth+1,c.role==='unspecified'?'Parent':c.role));
+    const gaps=all.filter(([k,c])=>c.type==='parent'&&c.person===p&&!['accepted','rejected'].includes(states[k]));
+    for(const q of new Set(gaps.map(([,c])=>c.question))){
+      const n=gaps.filter(([,c])=>c.question===q).length;
+      nodes.push(`<div class="branch unknown"><span class="arms"></span>${button('question',q,`<span class="kicker">${q} · Review</span><span class="serif">Open link</span><small>${count(n,'candidate')}</small>`,'node gap')}</div>`);
+    }
+    if(nodes.length)upper=`<div class="parents">${nodes.join('')}</div>`;
+  }
+  const cited=new Set(all.filter(([,c])=>c.person===p||c.target===p).flatMap(([,c])=>c.evidence.map(e=>e.source)));
+  const born=birth?'Born '+esc(birth.match(/^\d{4}(?:-|$)/)?.[0].slice(0,4)||birth):cited.size?count(cited.size,'source'):'Working label';
+  return `<div class="branch"><span class="arms"></span>${upper}${button('person',p,`<span class="kicker">${esc(role)}</span><span class="serif">${name(p)}</span><small>${born}</small>`,'node'+(depth?'':' root')+(p===selected?' chosen':''))}</div>`;
+}
+function tree(){
+  if(!root)return title('Family tree','Your case is empty. No searches have been run.')+start();
+  const select=`<label class="flex small">Center on <select id="focus">${peopleIDs.map(k=>`<option value="${k}" ${k===root?'selected':''}>${name(k)} · ${k}</option>`).join('')}</select></label>`;
+  return title('Family tree',count(ok.filter(([,c])=>c.type==='parent').length,'reviewed parent link')+'   ·   '+count(sourceIDs.length,'source')+'   ·   '+count(openQ.length,'unresolved question'),select)+
+   `<div class="layout"><article class="box"><div class="plane"><div class="pedigree">${branch(root)}</div></div>
+   <div class="strip flex between"><div class="flex"><span><i class="dot"></i>Reviewed</span><span><i class="dot open"></i>Under review</span></div><span class="hint">Select a person to see the evidence</span></div></article>
+   <aside id="side" class="box pad folder">${!selected&&openQ.length?questionSide(openQ[0]):personSide(selected||root)}</aside></div>`;
+}
+function questionSide(k){
+  const q=questions[k],items=all.filter(([id,c])=>c.question===k&&!['accepted','rejected'].includes(states[id]));
+  return `<div class="flex between"><span class="kicker accent">${k} &nbsp; / &nbsp; ${esc(q.status)} question</span>${icon('M5 21V3h14l-3 5 3 5H5')}</div><h2>${esc(q.ask)}</h2>
+    ${items.length?`<div>${items.map(([id,c])=>button('question',k,`<span class="flex between"><span class="serif">${c.target?name(c.target):esc(c.value||c.type)}</span>${tag(states[id])}</span><span class="small">${esc(c.analysis||c.evidence[0].text)}</span>`,'row')).join('')}</div>`:''}
+    <div class="note">${kicker('Next check')}${esc(q.next)}</div>${button('question',k,'Examine the evidence '+arrow,'solid')}`;
+}
+function personSide(p){
+  const items=all.filter(([,c])=>c.person===p||c.target===p);
+  return `<div class="flex between">${kicker(p+' · '+people[p].living)}${openQ.length?button('back','','Open question') : ''}</div>
+    <h2>${name(p)}</h2>${people[p].aliases?.length?`<p>Also recorded as ${esc(people[p].aliases.join(', '))}</p>`:''}
+    ${p!==root?button('focus',p,'Center this branch '+arrow,'outline'):''}
+    <div>${items.map(([id])=>detail(id)).join('')||'Working label only. No claims yet.'}</div>`;
+}
+function sourceButton(s){
+  return button('source',s,esc(s+' · '+sources[s].locator));
+}
+function detail(id,expanded=false){
+  const c=claims[id], latest=c.reviews?.at(-1);
+  const title=c.type==='parent'?`${name(c.person)}’s ${esc(c.role==='unspecified'?'parent':c.role)} · ${name(c.target)}`:
+    [name(c.person),esc(c.type),c.target?name(c.target):'',esc(c.value),esc(c.date),esc(c.place)].filter(Boolean).join(' · ');
+  return `<details ${expanded?'open':''}><summary><span class="flex between"><span class="title">${title}</span>${tag(states[id])}</span></summary>
+  <div class="stack">
+  <div class="small">${id} &nbsp; / &nbsp; ${button('question',c.question,'Question '+c.question)} ${latest?esc('Review by '+latest.by+' · '+latest.date):'Awaiting review'}</div>
+  ${c.analysis?`<p>${esc(c.analysis)}</p>`:''}
+  ${c.evidence.map(e=>`<div class="evidence ${e.bearing} stack tight"><div class="flex between">${kicker(e.bearing+' · '+e.form)}${tag(sources[e.source].origin)}</div>
+  <p>${esc(e.text)}</p><p class="small">${esc(e.informant)} · ${esc(e.knowledge)} knowledge</p>${e.note?`<p>${esc(e.note)}</p>`:''}${sourceButton(e.source)}</div>`).join('')}
+  ${[['scope','Scope'],['challenge','Alternative'],['resolution','Resolution'],['ai','AI assistance']].map(([key,label])=>c[key]?`<p><b>${label}</b> · ${esc(c[key])}</p>`:'').join('')}
+  ${c.depends?.length?`<div class="small">Depends on ${esc(c.depends.join(', '))}</div>`:''}</div></details>`;
+}
+function research(){
+  if(!qID)return title('Research','No questions yet.')+start();
+  const q=questions[qID], logs=entries(searches).filter(([,l])=>l.question===qID);
+  const items=all.filter(([,c])=>c.question===qID);
+  return title('Research',count(qIDs.length,'question')+' · '+count(entries(searches).length,'logged attempt'),button('prompt',4,'Plan a search '+arrow,'outline'))+
+  `<div class="grid"><aside class="box list">${qIDs.map(k=>button('question',k,`<span class="small">${k} &nbsp; · &nbsp; ${questions[k].status}</span>${esc(questions[k].ask)}`,qID===k?'active':'')).join('')}</aside>
+   <article id="paper" class="box pad">
+   <div class="stack">${kicker(qID+' / '+q.status)}<h2>${esc(q.ask)}</h2>
+   <ul>${q.hypotheses.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="note">${kicker('Next check')}${esc(q.next)}</div></div><hr>
+   <h3>Claims &amp; evidence</h3><p class="small" style="margin:8px 0 16px">Matching origin identifiers indicate a shared underlying record.</p>
+   ${items.map(([id])=>detail(id,items.length<=2)).join('')||'No evidence entered.'}
+   <hr><h3>Search log</h3><br>
+   ${logs.map(([k,l])=>`<div class="row stack tight"><div class="flex between">${kicker(k+' · '+l.date)}${tag(l.outcome)}</div><b>${esc(l.where)}</b><p>${esc(l.query)} · ${esc(l.scope)}</p><p class="small">${esc(l.note)}</p>${l.sources.map(sourceButton).join('')}</div>`).join('')||'No attempts logged.'}
+   </article></div>`;
+}
+function sourceView(){
+  if(!sid)return title('Sources','No items in the collection.')+start();
+  const s=sources[sid], items=all.filter(([,c])=>c.evidence.some(e=>e.source===sid)),related=sourceIDs.filter(i=>i!==sid&&sources[i].origin===s.origin);
+  return title('Sources',count(sourceIDs.length,'item')+' · '+count(new Set(Object.values(sources).map(x=>x.origin)).size,'record origin'),button('prompt',6,'Read a record '+arrow,'outline'))+
+   `<div class="grid"><aside class="box list"><div class="search"><input id="filter" type="search" aria-label="Filter sources" placeholder="Find a source or a phrase"></div>
+   ${sourceIDs.map(k=>button('source',k,`<span class="small">${k} &nbsp; / &nbsp; ${sources[k].kind}</span>${esc(sources[k].citation)}`,k===sid?'active':'')).join('')}<p class="small" hidden id="none">No matching record.</p></aside>
+   <article class="box pad" id="paper"><div class="stack">
+   ${kicker(sid+' / '+s.kind+' · '+s.origin)}<h2>${esc(s.citation)}</h2>
+   <p>${esc(s.locator)}<br><span class="small">Accessed ${esc(s.accessed)}</span></p>
+   ${s.url?`<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">Open record at repository ↗</a>`:''}
+   <blockquote>${esc(s.reading)}</blockquote>
+   ${['language','translation','restrictions','ai','history'].map(k=>s[k]?`<div>${kicker(k)}<p class="flow">${esc(s[k])}</p></div>`:'').join('')}
+   ${related.length?`<div class="note">${kicker('Shared origin · '+s.origin)}${related.map(sourceButton).join('')}</div>`:''}
+   </div><hr><h3>Claims using this record</h3><br>${items.map(([id])=>detail(id)).join('')||'No claims yet.'}</article></div>`;
+}
+function library(){
+  const p=prompts[pi];
+  return title('Prompt library','Choose a task, copy the instructions and add only the material you want to share.')+
+  `<div class="grid"><aside class="box list" id="promptList">${prompts.map((x,i)=>button('prompt',i,`<span class="no">${x.name.slice(0,2)}</span>${esc(x.name.slice(5))}`,i===pi?'active':'')).join('')}</aside>
+  <article class="box pad" id="paper"><div class="flex between">${kicker('Prompt '+(pi+1)+' of '+prompts.length)}${button('copy',pi,'Copy prompt '+icon('M8 8h13v13H8zM15 5V2H2v13h3'),'solid')}</div>
+  <h2 style="margin-top:16px">${esc(p.name.slice(5))}</h2><hr>
+  <div class="flow copytext" id="copytext">${esc(p.text)}</div><hr>
+  <div class="small" role="status" id="copyStatus">Only the prompt text is copied. The case stays in this file.</div></article></div>`;
+}
+function draw(){
+  $('tabs').innerHTML=tabs.map(([t,d])=>button('tab',t,icon(d)+t,t===tab?'current':'')).join('')+
+    '<a href="map.html">'+icon('M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17')+'Map</a>';
+  $('tabs').querySelector('.current').setAttribute('aria-current','page');
+  $('main').innerHTML=({Tree:tree,Research:research,Sources:sourceView,Prompts:library})[tab]();
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const {act,id}=b.dataset;
+  if(act==='copy'){
+    try{await navigator.clipboard.writeText(prompts[pi].text);b.textContent='Copied';$('copyStatus').textContent='Ready to paste in your project chat.'}
+    catch{
+      const r=document.createRange();r.selectNodeContents($('copytext'));
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      $('copyStatus').textContent='Prompt selected. Press ⌘C or Ctrl+C to copy.';
+    }
+    return;
+  }
+  const old=$('promptList')?.scrollTop;
+  const horizontal=document.querySelector('.plane')?.scrollLeft;
+  if(act==='tab'){tab=id;selected=null}
+  if(act==='question'){tab='Research';qID=id}
+  if(act==='source'){tab='Sources';sid=id}
+  if(act==='prompt'){tab='Prompts';pi=Number(id)}
+  if(act==='person')selected=id;
+  if(act==='focus')root=selected=id;
+  if(act==='back')selected=null;
+  draw();
+  if($('promptList')&&old)$('promptList').scrollTop=old;
+  if(act==='person'&&horizontal)document.querySelector('.plane').scrollLeft=horizontal;
+  if(act==='person'||act==='back'){
+    if(innerWidth<=1000)$('side').scrollIntoView();
+  }else if(act!=='tab'&&$('paper')&&innerWidth<=1000)$('paper').scrollIntoView();
+  else window.scrollTo(0,0);
+});
+document.addEventListener('change',e=>{if(e.target.id==='focus'){root=selected=e.target.value;draw()}});
+document.addEventListener('input',e=>{
+  if(e.target.id!=='filter')return;
+  const term=e.target.value.trim().toLowerCase();
+  let n=0;
+  document.querySelectorAll('.list button').forEach(b=>{
+    const id=b.dataset.id;
+    b.hidden=!(id+' '+Object.values(sources[id]).join(' ')).toLowerCase().includes(term);
+    if(!b.hidden)n++;
+  });
+  $('none').hidden=!!n;
+});
+function openSource(){
+  const key=location.hash.slice(1);
+  if(sourceIDs.includes(key)){tab='Sources';sid=key}
+  draw();
+}
+window.addEventListener('hashchange',openSource);
+openSource();
+</script>
+</body></html>

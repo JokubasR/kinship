@@ -1,0 +1,4 @@
+interface:
+  display_name: "Genealogy Research"
+  short_description: "Trace one family link from records to a reviewed conclusion"
+  default_prompt: "Use $genealogy-research to plan how to test the next uncertain family link."

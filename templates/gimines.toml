@@ -1,0 +1,12 @@
+# Public, read-only Lithuanian parish index. https://gimin.es/en/mcp
+[mcp_servers.gimines]
+url = "https://gimin.es/mcp"
+enabled_tools = [
+  "gimines_about",
+  "gimines_list_parishes",
+  "gimines_get_parish",
+  "gimines_latest_books",
+  "gimines_surname_overview",
+  "gimines_search_records",
+  "gimines_get_record",
+]
